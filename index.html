@@ -152,6 +152,32 @@
 
   </main>
 
+  <!-- Modal Pop-up Data Berhasil Disimpan -->
+  <div id="saveSuccessModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/65 backdrop-blur-xs">
+    <div class="bg-white w-full max-w-md rounded-xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-emerald-600 px-5 py-4 text-white">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">Konfirmasi Penyimpanan</span>
+        <h3 class="text-lg font-extrabold mt-0.5">Data Berhasil Disimpan</h3>
+      </div>
+      <div class="p-5 space-y-4">
+        <p id="saveModalSummary" class="text-sm text-slate-600 leading-relaxed">
+          Nilai peserta telah berhasil disimpan ke spreadsheet.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeSaveSuccessModal()"
+            class="px-4 py-2.5 rounded-lg bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs sm:text-sm font-extrabold transition shadow-xs cursor-pointer text-center">
+            Edit Nilai
+          </button>
+          <a href="https://ragadwirepository.github.io/2026YEPCandidates/"
+            class="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold transition shadow-xs text-center">
+            Ke Database Peserta
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Pilih Juri (Juri 1 / Juri 2 / Juri 3) -->
   <div id="judgePickerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/65 backdrop-blur-xs">
     <div class="bg-white w-full max-w-md rounded-xl shadow-2xl border border-slate-200 overflow-hidden">
@@ -449,6 +475,19 @@
       closeJudgePickerModal();
     }
 
+    function openSaveSuccessModal(summaryText) {
+      document.getElementById('saveModalSummary').textContent = summaryText;
+      const m = document.getElementById('saveSuccessModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeSaveSuccessModal() {
+      const m = document.getElementById('saveSuccessModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
     function renderAnswerCell(item) {
       const answerVal = getItemAnswer(item);
 
@@ -618,8 +657,15 @@
           body: payload.toString()
         });
 
+        const judgeLabel = JUDGE_NAMES[activeJudge] || activeJudge;
+        const scoreLabel = formatIdNum(calc.totalFinal);
+
         msgEl.className = 'text-xs mt-1 text-emerald-700 font-semibold block';
-        msgEl.textContent = `Nilai ${formatIdNum(calc.totalFinal)} (${JUDGE_NAMES[activeJudge]}) untuk ${candidateData.name} berhasil dikirim ke spreadsheet.`;
+        msgEl.textContent = `Nilai ${scoreLabel} (${judgeLabel}) untuk ${candidateData.name} berhasil disimpan ke spreadsheet.`;
+
+        openSaveSuccessModal(
+          `Penilaian ${judgeLabel} untuk peserta "${candidateData.name}" dengan skor ${scoreLabel} sudah dikirim ke spreadsheet.`
+        );
       } catch (err) {
         msgEl.className = 'text-xs mt-1 text-rose-600 font-semibold block';
         msgEl.textContent = `Gagal mengirim ke spreadsheet: ${err.message}`;
