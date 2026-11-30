@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Penilaian Kandidat YEP 2026</title>
+  <title>Form Penilaian Calon YEP 2026</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -32,16 +32,16 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-  <!-- Header -->
   <header class="sscasn-hero text-white shadow-md">
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <nav class="flex flex-wrap items-center justify-between gap-3 py-4 border-b border-white/15">
         <div class="flex items-center gap-3">
-          <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold transition">
-            &larr; Kembali ke Database
+          <a href="https://ragadwirepository.github.io/2026YEPCandidates/"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold transition">
+            &larr; Database Peserta
           </a>
           <div>
-            <div class="font-extrabold text-base sm:text-lg leading-none tracking-wide">FORM PENILAIAN YEP 2026</div>
+            <div class="font-extrabold text-base sm:text-lg leading-none tracking-wide">INPUT PENILAIAN YEP 2026</div>
             <div class="text-[11px] text-sky-100/90 mt-0.5">Terhubung ke Spreadsheet Form Penilaian YEP 2026</div>
           </div>
         </div>
@@ -58,7 +58,7 @@
           <span id="candidateNoTag" class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-white/15 border border-white/20 text-sky-50 mb-2">
             Peserta #-
           </span>
-          <h1 id="candidateNameTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight">-</h1>
+          <h1 id="candidateNameTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight">Memuat Nama Peserta...</h1>
           <p id="candidateNipSub" class="text-xs sm:text-sm text-sky-100 font-mono mt-1">NIP: -</p>
         </div>
 
@@ -67,10 +67,9 @@
     </div>
   </header>
 
-  <!-- Main -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- Info Singkat Peserta -->
+    <!-- Profil Peserta -->
     <div class="bg-white rounded-lg border border-slate-200/90 p-4 sm:p-5 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
       <div class="p-3 rounded bg-slate-50 border border-slate-100">
         <span class="block text-[11px] font-bold uppercase text-slate-400">Name</span>
@@ -85,12 +84,12 @@
         <span id="detailEducation" class="font-medium text-slate-800 mt-0.5 block">-</span>
       </div>
       <div class="p-3 rounded bg-slate-50 border border-slate-100">
-        <span class="block text-[11px] font-bold uppercase text-slate-400">Professional Job</span>
+        <span class="block text-[11px] font-bold uppercase text-slate-400">Job</span>
         <span id="detailJob" class="font-medium text-slate-800 mt-0.5 block">-</span>
       </div>
     </div>
 
-    <!-- Form Tabel Penilaian Sesuai Struktur Sheet -->
+    <!-- Tabel Penilaian Sesuai Struktur Sheet -->
     <form id="rubricForm" onsubmit="submitScoreToSheet(event)" class="bg-white rounded-lg border border-slate-300 shadow-sm overflow-hidden">
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
@@ -128,7 +127,6 @@
         </table>
       </div>
 
-      <!-- Bar Simpan Nilai -->
       <div class="px-5 py-4 bg-[#f8fbfd] border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="text-xs">
           <span class="font-bold text-slate-600">Penilai:</span>
@@ -140,8 +138,8 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <a href="index.html" class="px-4 py-2 rounded-md border border-slate-300 text-slate-600 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition">
-            Batal
+          <a href="https://ragadwirepository.github.io/2026YEPCandidates/" class="px-4 py-2 rounded-md border border-slate-300 text-slate-600 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition">
+            Kembali
           </a>
           <button type="submit" id="btnSubmitScore"
             class="inline-flex items-center gap-1.5 px-5 py-2 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition shadow-sm cursor-pointer">
@@ -185,9 +183,9 @@
   </div>
 
   <script>
-    // Ganti URL ini dengan URL Web App Apps Script yang terhubung ke spreadsheet "Form Penilaian YEP 2026"
+    const DATABASE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwcCic6hVPFo8Ilb5cw2IWQQjOKtAvMvlwzFvNTB5s21d5DFz56SXdscC7h5Un7yEPb/exec';
     const PENILAIAN_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwcCic6hVPFo8Ilb5cw2IWQQjOKtAvMvlwzFvNTB5s21d5DFz56SXdscC7h5Un7yEPb/exec';
-    const CANDIDATE_CACHE_KEY = 'yep2026_selected_candidate';
+    const SELECTED_CANDIDATE_KEY = 'yep2026_selected_candidate';
 
     const JUDGE_NAMES = {
       juri1: 'Juri 1',
@@ -241,30 +239,75 @@
     ];
 
     let activeJudge = null;
-    let candidateData = loadCandidateFromUrlOrStorage();
+    let candidateData = loadInitialCandidate();
     let itemScores = {};
 
-    function loadCandidateFromUrlOrStorage() {
+    function pickField(obj, keys, fallback = '') {
+      if (!obj || typeof obj !== 'object') return fallback;
+      for (const k of keys) {
+        if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== '') {
+          return String(obj[k]).trim();
+        }
+      }
+      return fallback;
+    }
+
+    function loadInitialCandidate() {
       const params = new URLSearchParams(window.location.search);
       let cached = {};
       try {
-        cached = JSON.parse(sessionStorage.getItem(CANDIDATE_CACHE_KEY) || '{}');
+        cached = JSON.parse(sessionStorage.getItem(SELECTED_CANDIDATE_KEY) || '{}');
       } catch {}
 
       return {
         ...cached,
-        no: params.get('no') || cached.no || '',
-        name: params.get('name') || cached.name || '',
-        nip: params.get('nip') || cached.nip || '',
-        education: params.get('education') || cached.education || '',
-        job: params.get('job') || cached.job || '',
-        certificate: params.get('certificate') || cached.certificate || ''
+        no: params.get('no') || pickField(cached, ['no', 'No'], '1'),
+        name: params.get('name') || pickField(cached, ['name', 'Name', 'Nama', 'Nama Lengkap'], ''),
+        nip: params.get('nip') || pickField(cached, ['nip', 'NIP'], '-'),
+        education: params.get('education') || pickField(cached, ['education', 'Education', 'Pendidikan'], '-'),
+        job: params.get('job') || pickField(cached, ['job', 'Job', 'Pekerjaan'], '-'),
+        certificate: params.get('certificate') || pickField(cached, ['certificate', 'Certificate', 'Sertifikat'], '')
       };
+    }
+
+    async function syncCandidateFromDatabaseSheet() {
+      const params = new URLSearchParams(window.location.search);
+      const targetNo = String(params.get('no') || candidateData.no || '').trim();
+      const targetName = String(params.get('name') || candidateData.name || '').trim().toLowerCase();
+
+      try {
+        const res = await fetch(DATABASE_SCRIPT_URL);
+        const json = await res.json();
+        const list = Array.isArray(json) ? json : (Array.isArray(json.data) ? json.data : []);
+        if (!list.length) return;
+
+        const found = list.find((row, idx) => {
+          const rNo = pickField(row, ['no', 'No'], String(idx + 1));
+          const rName = pickField(row, ['name', 'Name', 'Nama', 'Nama Lengkap'], '').toLowerCase();
+          return (targetNo && rNo === targetNo) || (targetName && rName === targetName);
+        }) || (targetNo && !isNaN(Number(targetNo)) ? list[Number(targetNo) - 1] : list[0]);
+
+        if (found) {
+          candidateData = {
+            ...found,
+            no: pickField(found, ['no', 'No'], targetNo || '1'),
+            name: pickField(found, ['name', 'Name', 'Nama', 'Nama Lengkap'], candidateData.name || '-'),
+            nip: pickField(found, ['nip', 'NIP'], candidateData.nip || '-'),
+            education: pickField(found, ['education', 'Education', 'Pendidikan'], candidateData.education || '-'),
+            job: pickField(found, ['job', 'Job', 'Pekerjaan'], candidateData.job || '-'),
+            certificate: pickField(found, ['certificate', 'Certificate', 'Sertifikat'], candidateData.certificate || '')
+          };
+          renderCandidateInfo();
+          renderRubric();
+        }
+      } catch (err) {
+        console.warn('Sinkronisasi nama peserta dari database:', err.message);
+      }
     }
 
     function renderCandidateInfo() {
       document.getElementById('candidateNoTag').textContent = `Peserta #${candidateData.no || '-'}`;
-      document.getElementById('candidateNameTitle').textContent = candidateData.name || 'Nama Peserta Tidak Diketahui';
+      document.getElementById('candidateNameTitle').textContent = candidateData.name || '-';
       document.getElementById('candidateNipSub').textContent = `NIP: ${candidateData.nip || '-'}`;
 
       document.getElementById('detailName').textContent = candidateData.name || '-';
@@ -455,7 +498,7 @@
         });
 
         msgEl.className = 'text-xs mt-1 text-emerald-700 font-semibold block';
-        msgEl.textContent = `Nilai ${formatIdNum(calc.totalFinal)} (${JUDGE_NAMES[activeJudge]}) berhasil dikirim ke spreadsheet.`;
+        msgEl.textContent = `Nilai ${formatIdNum(calc.totalFinal)} (${JUDGE_NAMES[activeJudge]}) untuk ${candidateData.name} berhasil dikirim ke spreadsheet.`;
       } catch (err) {
         msgEl.className = 'text-xs mt-1 text-rose-600 font-semibold block';
         msgEl.textContent = `Gagal mengirim ke spreadsheet: ${err.message}`;
@@ -474,7 +517,7 @@
 
     renderCandidateInfo();
     renderRubric();
-    // Munculkan pilihan Juri 1 / Juri 2 / Juri 3 saat halaman penilaian dibuka
+    syncCandidateFromDatabaseSheet();
     openJudgePickerModal();
   </script>
 </body>
