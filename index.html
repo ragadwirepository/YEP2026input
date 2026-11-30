@@ -30,10 +30,10 @@
     }
   </style>
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="text-slate-800 antialiased min-h-screen flex flex-col w-full">
 
-  <header class="sscasn-hero text-white shadow-md">
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <header class="sscasn-hero text-white shadow-md w-full">
+    <div class="relative z-10 w-full px-4 sm:px-6 lg:px-8">
       <nav class="flex flex-wrap items-center justify-between gap-3 py-4 border-b border-white/15">
         <div class="flex items-center gap-3">
           <a href="https://ragadwirepository.github.io/2026YEPCandidates/"
@@ -67,10 +67,10 @@
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <main class="flex-1 w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- Profil Peserta -->
-    <div class="bg-white rounded-lg border border-slate-200/90 p-4 sm:p-5 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+    <!-- Profil Peserta Full Width -->
+    <div class="bg-white rounded-lg border border-slate-200/90 p-4 sm:p-5 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm w-full">
       <div class="p-3 rounded bg-slate-50 border border-slate-100">
         <span class="block text-[11px] font-bold uppercase text-slate-400">Name</span>
         <span id="detailName" class="font-bold text-slate-800 mt-0.5 block">-</span>
@@ -89,14 +89,15 @@
       </div>
     </div>
 
-    <!-- Tabel Penilaian Sesuai Struktur Sheet -->
-    <form id="rubricForm" onsubmit="submitScoreToSheet(event)" class="bg-white rounded-lg border border-slate-300 shadow-sm overflow-hidden">
-      <div class="overflow-x-auto">
+    <!-- Tabel Penilaian Full Width + Kolom Jawaban Peserta -->
+    <form id="rubricForm" onsubmit="submitScoreToSheet(event)" class="bg-white rounded-lg border border-slate-300 shadow-sm overflow-hidden w-full">
+      <div class="overflow-x-auto w-full">
         <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
           <thead>
             <tr class="bg-[#0e78a8] text-white font-bold">
               <th rowspan="2" class="py-2.5 px-3 border border-[#09597d] text-center w-14 align-middle">No</th>
-              <th rowspan="2" class="py-2.5 px-4 border border-[#09597d] align-middle">Items</th>
+              <th rowspan="2" class="py-2.5 px-4 border border-[#09597d] align-middle min-w-[260px]">Items</th>
+              <th rowspan="2" class="py-2.5 px-4 border border-[#09597d] align-middle min-w-[300px]">Jawaban Peserta</th>
               <th colspan="5" class="py-1.5 px-2 border border-[#09597d] text-center">Score</th>
               <th rowspan="2" class="py-2.5 px-2.5 border border-[#09597d] text-center w-20 align-middle">Average</th>
               <th rowspan="2" class="py-2.5 px-2.5 border border-[#09597d] text-center w-20 align-middle">Bobot</th>
@@ -116,7 +117,7 @@
           <tbody id="rubricBody" class="divide-y divide-slate-200"></tbody>
           <tfoot>
             <tr class="bg-slate-100 font-extrabold text-slate-900">
-              <td colspan="7" class="py-3 px-4 border border-slate-300 text-right uppercase tracking-wider text-xs">
+              <td colspan="8" class="py-3 px-4 border border-slate-300 text-right uppercase tracking-wider text-xs">
                 Total Final Score (Maksimal 100,00)
               </td>
               <td id="footAvg" class="py-3 px-2 border border-slate-300 text-center text-slate-700">-</td>
@@ -199,9 +200,24 @@
         title: 'ENGLISH CAPABILITY (40%)',
         weight: 40,
         items: [
-          { id: '1a', label: 'a. Do you have any English certificate? Please upload', type: 'cert' },
-          { id: '1b', label: 'b. Do you have any experiences in international exposure through study, work, volunteering, exchange programmes, or cross-cultural teamwork? Explain your role', type: 'text' },
-          { id: '1c', label: 'c. Conversation', type: 'text' }
+          {
+            id: '1a',
+            label: 'a. Do you have any English certificate? Please upload',
+            type: 'cert',
+            answerKeys: ['Do you have any English certificate? Please upload', 'Certificate', 'certificate', 'Sertifikat']
+          },
+          {
+            id: '1b',
+            label: 'b. Do you have any experiences in international exposure through study, work, volunteering, exchange programmes, or cross-cultural teamwork? Explain your role',
+            type: 'text',
+            answerKeys: ['Do you have any experiences in international exposure through study, work, volunteering, exchange programmes, or cross-cultural teamwork? Explain your role']
+          },
+          {
+            id: '1c',
+            label: 'c. Conversation',
+            type: 'text',
+            answerKeys: ['Conversation', 'c. Conversation']
+          }
         ]
       },
       {
@@ -209,9 +225,27 @@
         title: 'ORGANIZATIONAL AFFINITY (25%)',
         weight: 25,
         items: [
-          { id: '2a', label: 'a. What is your scope of daily work?', type: 'text' },
-          { id: '2b', label: 'b. Do you think it is related to water sector (such as water management, integrated water resources management, or river basin management)? Highlight the affinities', type: 'text' },
-          { id: '2c', label: 'c. Does your organization have any works related to Nature-based Solutions (NbS) and/or Social Inclusion? Explain it', type: 'text' }
+          {
+            id: '2a',
+            label: 'a. What is your scope of daily work?',
+            type: 'text',
+            answerKeys: ['What is your scope of daily work?']
+          },
+          {
+            id: '2b',
+            label: 'b. Do you think it is related to water sector (such as water management, integrated water resources management, or river basin management)? Highlight the affinities',
+            type: 'text',
+            answerKeys: [
+              'Do you think the scope of work is related to water sector (such as water management, integrated water resources management, or river basin management)? Highlight the affinities',
+              'Do you think it is related to water sector (such as water management, integrated water resources management, or river basin management)? Highlight the affinities'
+            ]
+          },
+          {
+            id: '2c',
+            label: 'c. Does your organization have any works related to Nature-based Solutions (NbS) and/or Social Inclusion? Explain it',
+            type: 'text',
+            answerKeys: ['Does your organization have any works related to Nature-based Solutions (NbS) and/or Social Inclusion? Explain it']
+          }
         ]
       },
       {
@@ -219,9 +253,24 @@
         title: 'INDIVIDUAL EXPERIENCES (10%)',
         weight: 10,
         items: [
-          { id: '3a', label: 'a. Describe your educational background', type: 'text' },
-          { id: '3b', label: 'b. Do you have any engagement in your social community? Explain it', type: 'text' },
-          { id: '3c', label: 'c. Do you have any medical record that may influence your participation?', type: 'text' }
+          {
+            id: '3a',
+            label: 'a. Describe your educational background',
+            type: 'text',
+            answerKeys: ['Describe your educational background', 'Describe your field of educational/ expertise']
+          },
+          {
+            id: '3b',
+            label: 'b. Do you have any engagement in your social community? Explain it',
+            type: 'text',
+            answerKeys: ['Do you have any engagement in your social community? Explain it']
+          },
+          {
+            id: '3c',
+            label: 'c. Do you have any medical record that may influence your participation?',
+            type: 'text',
+            answerKeys: ['Do you have any medical record that may influence your participation?']
+          }
         ]
       },
       {
@@ -229,11 +278,39 @@
         title: 'PERSONAL COMMITMENT (25%)',
         weight: 25,
         items: [
-          { id: '4a', label: 'a. What motivates you to join YEP programme?', type: 'text' },
-          { id: '4b', label: 'b. How do you think the 2 year YEP programme will support your personal and future career?', type: 'text' },
-          { id: '4c', label: 'c. What are our local water-related challenges? Describe it', type: 'text' },
-          { id: '4d', label: 'e. The YEP programme requires a significant investment of time, including (but not limited to): a 2 week of Start Training and 1 week of Return Training in the Netherlands, online modules, coaching, mentoring, and continuous self reflection alongside your regular duties. — How do you plan to manage this dual commitment?', type: 'text' },
-          { id: '4e', label: 'Will you be able to actively participate in all programme components, including training, coaching, mentoring, and international knowledge exchange?', type: 'text' }
+          {
+            id: '4a',
+            label: 'a. What motivates you to join YEP programme?',
+            type: 'text',
+            answerKeys: ['What motivates you to join YEP programme?']
+          },
+          {
+            id: '4b',
+            label: 'b. How do you think the 2 year YEP programme will support your personal and future career?',
+            type: 'text',
+            answerKeys: ['How do you think the 2 year YEP programme will support your personal and future career?']
+          },
+          {
+            id: '4c',
+            label: 'c. What are our local water-related challenges? Describe it',
+            type: 'text',
+            answerKeys: ['What are our local water-related challenges? Describe it']
+          },
+          {
+            id: '4d',
+            label: 'e. The YEP programme requires a significant investment of time, including (but not limited to): a 2 week of Start Training and 1 week of Return Training in the Netherlands, online modules, coaching, mentoring, and continuous self reflection alongside your regular duties. — How do you plan to manage this dual commitment?',
+            type: 'text',
+            answerKeys: ['How do you plan to manage this dual commitment?']
+          },
+          {
+            id: '4e',
+            label: 'Will you be able to actively participate in all programme components, including training, coaching, mentoring, and international knowledge exchange?',
+            type: 'text',
+            answerKeys: [
+              'Will you be able to actively participate in all programme components, including training, coaching, mentoring, and international knowledge exchange?',
+              'The YEP programme requires a significant investment of time, including (but not limited to): a 2 week of Start Training and 1 week of Return Training in the Netherlands, online modules, coaching, mentoring, and continuous self reflection alongside your regular duties.'
+            ]
+          }
         ]
       }
     ];
@@ -244,12 +321,32 @@
 
     function pickField(obj, keys, fallback = '') {
       if (!obj || typeof obj !== 'object') return fallback;
+
       for (const k of keys) {
         if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== '') {
           return String(obj[k]).trim();
         }
       }
+
+      const actualKeys = Object.keys(obj);
+      for (const k of keys) {
+        const normTarget = k.toLowerCase().replace(/[^a-z0-9]/g, '');
+        for (const ak of actualKeys) {
+          const normActual = ak.toLowerCase().replace(/[^a-z0-9]/g, '');
+          if (normActual === normTarget && obj[ak] !== undefined && obj[ak] !== null && String(obj[ak]).trim() !== '') {
+            return String(obj[ak]).trim();
+          }
+        }
+      }
+
       return fallback;
+    }
+
+    function getItemAnswer(item) {
+      if (item.type === 'cert') {
+        return pickField(candidateData, item.answerKeys, '') || candidateData.certificate || '';
+      }
+      return pickField(candidateData, item.answerKeys, '-');
     }
 
     function loadInitialCandidate() {
@@ -295,13 +392,17 @@
             nip: pickField(found, ['nip', 'NIP'], candidateData.nip || '-'),
             education: pickField(found, ['education', 'Education', 'Pendidikan'], candidateData.education || '-'),
             job: pickField(found, ['job', 'Job', 'Pekerjaan'], candidateData.job || '-'),
-            certificate: pickField(found, ['certificate', 'Certificate', 'Sertifikat'], candidateData.certificate || '')
+            certificate: pickField(
+              found,
+              ['Do you have any English certificate? Please upload', 'certificate', 'Certificate', 'Sertifikat'],
+              candidateData.certificate || ''
+            )
           };
           renderCandidateInfo();
           renderRubric();
         }
       } catch (err) {
-        console.warn('Sinkronisasi nama peserta dari database:', err.message);
+        console.warn('Sinkronisasi data peserta dari database:', err.message);
       }
     }
 
@@ -348,6 +449,28 @@
       closeJudgePickerModal();
     }
 
+    function renderAnswerCell(item) {
+      const answerVal = getItemAnswer(item);
+
+      if (item.type === 'cert') {
+        if (answerVal && /^https?:\/\//i.test(answerVal)) {
+          return `
+            <a href="${escapeHtml(answerVal)}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-md bg-[#0e78a8] hover:bg-[#09597d] text-white text-xs font-bold shadow-2xs transition">
+              Lihat Sertifikat
+            </a>
+          `;
+        }
+        return `<span class="inline-block px-2.5 py-1 rounded bg-slate-100 text-slate-400 text-xs font-medium">Tidak ada</span>`;
+      }
+
+      if (!answerVal || answerVal === '-') {
+        return `<span class="text-slate-400 italic">-</span>`;
+      }
+
+      return `<div class="text-slate-700 leading-relaxed whitespace-pre-line break-words">${escapeHtml(answerVal)}</div>`;
+    }
+
     function renderRubric() {
       const tbody = document.getElementById('rubricBody');
       let html = '';
@@ -356,7 +479,7 @@
         html += `
           <tr class="bg-sky-50/90 font-extrabold text-[#0b5c8a]">
             <td class="py-2.5 px-3 border border-slate-200 text-center">${escapeHtml(sec.no)}</td>
-            <td colspan="6" class="py-2.5 px-4 border border-slate-200 uppercase tracking-wide text-xs sm:text-[13px]">
+            <td colspan="7" class="py-2.5 px-4 border border-slate-200 uppercase tracking-wide text-xs sm:text-[13px]">
               ${escapeHtml(sec.title)}
             </td>
             <td id="secAvg_${sec.no}" class="py-2.5 px-2 border border-slate-200 text-center text-slate-700">-</td>
@@ -375,21 +498,19 @@
             </td>
           `).join('');
 
-          const extraInfo = (item.type === 'cert' && candidateData.certificate)
-            ? `<div class="mt-1 text-xs text-[#0e78a8] underline"><a href="${escapeHtml(candidateData.certificate)}" target="_blank" rel="noopener noreferrer">${escapeHtml(candidateData.certificate)}</a></div>`
-            : '';
-
           html += `
             <tr class="hover:bg-[#f8fbfd]">
-              <td class="py-2.5 px-3 border border-slate-200 text-center text-slate-400"></td>
-              <td class="py-2.5 px-4 border border-slate-200">
+              <td class="py-2.5 px-3 border border-slate-200 text-center text-slate-400 align-top"></td>
+              <td class="py-2.5 px-4 border border-slate-200 align-top">
                 <div class="font-semibold text-slate-800 leading-snug">${escapeHtml(item.label)}</div>
-                ${extraInfo}
+              </td>
+              <td class="py-2.5 px-4 border border-slate-200 align-top bg-slate-50/50">
+                ${renderAnswerCell(item)}
               </td>
               ${radios}
-              <td class="py-2.5 px-2 border border-slate-200 text-center text-slate-300">-</td>
-              <td class="py-2.5 px-2 border border-slate-200 text-center text-slate-300">-</td>
-              <td class="py-2.5 px-3 border border-slate-200 text-center text-slate-300">-</td>
+              <td class="py-2.5 px-2 border border-slate-200 text-center text-slate-300 align-middle">-</td>
+              <td class="py-2.5 px-2 border border-slate-200 text-center text-slate-300 align-middle">-</td>
+              <td class="py-2.5 px-3 border border-slate-200 text-center text-slate-300 align-middle">-</td>
             </tr>
           `;
         });
